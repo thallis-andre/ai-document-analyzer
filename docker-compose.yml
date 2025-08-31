@@ -1,0 +1,72 @@
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: ai_document_analyzer_db
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: aianalyzer2024
+      MONGO_INITDB_DATABASE: document_analyzer
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./config/mongodb/init.js:/docker-entrypoint-initdb.d/init.js:ro
+    networks:
+      - analyzer_network
+    command: mongod --quiet --logpath /dev/null
+
+  # Main Application
+  document-analyzer:
+    build: .
+    container_name: ai_document_analyzer_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URL=mongodb://admin:aianalyzer2024@mongodb:27017/document_analyzer?authSource=admin
+      - DATABASE_NAME=document_analyzer
+      - ENVIRONMENT=production
+      - HOST=0.0.0.0
+      - PORT=8000
+    volumes:
+      - ./logs:/app/logs
+      - /tmp/uploads:/tmp/uploads
+    depends_on:
+      - mongodb
+    networks:
+      - analyzer_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # MongoDB Web Interface (Optional)
+  mongo-express:
+    image: mongo-express:1.0.0
+    container_name: ai_document_analyzer_admin
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: aianalyzer2024
+      ME_CONFIG_MONGODB_SERVER: mongodb
+      ME_CONFIG_MONGODB_PORT: 27017
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: aianalyzer2024
+    depends_on:
+      - mongodb
+    networks:
+      - analyzer_network
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  analyzer_network:
+    driver: bridge
