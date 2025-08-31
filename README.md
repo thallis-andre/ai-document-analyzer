@@ -27,7 +27,7 @@ AI Document Analyzer is a comprehensive solution for extracting, analyzing, and 
 - **Configurable Weights**: Customizable scoring parameters
 
 ### 🚀 **Production Ready**
-- **Docker Containerization**: Easy deployment with Docker Compose
+- **Docker Containerization**: Easy deployment with Docker-Compose
 - **RESTful API**: FastAPI with automatic documentation
 - **MongoDB Integration**: Scalable document storage
 - **Health Monitoring**: Built-in health checks and logging
@@ -36,7 +36,7 @@ AI Document Analyzer is a comprehensive solution for extracting, analyzing, and 
 
 ### Prerequisites
 - Docker 20.10+
-- Docker Compose 2.0+
+- Docker-Compose 2.0+
 - 4GB+ RAM (for AI models)
 
 ### Installation
@@ -213,7 +213,7 @@ Health check endpoint.
 
 2. **Start services**
    ```bash
-   docker compose up mongodb mongo-express -d
+   docker-compose up mongodb mongo-express -d
    ```
 
 3. **Run the application**
@@ -249,31 +249,31 @@ pytest tests/ -v
 ### Basic Operations
 ```bash
 # Start all services
-docker compose up -d
+docker-compose up -d
 
 # Stop all services
-docker compose down
+docker-compose down
 
 # View logs
-docker compose logs -f
+docker-compose logs -f
 
 # Rebuild containers
-docker compose build --no-cache
+docker-compose build --no-cache
 
 # Check service status
-docker compose ps
+docker-compose ps
 ```
 
 ### Troubleshooting
 ```bash
 # Check container logs
-docker compose logs document-analyzer
+docker-compose logs document-analyzer
 
 # Access container shell
-docker compose exec document-analyzer bash
+docker-compose exec document-analyzer bash
 
 # Test MongoDB connection
-docker compose exec mongodb mongosh --eval "db.runCommand('ping')"
+docker-compose exec mongodb mongosh --eval "db.runCommand('ping')"
 ```
 
 ## Contributing
@@ -309,5 +309,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [MongoDB](https://www.mongodb.com/) for document storage
 
 ---
-
-**Made with ❤️ for intelligent document processing**
